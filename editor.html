@@ -330,9 +330,24 @@ h4 { margin: 22px 0 8px; font-size: 12px; text-transform: uppercase; letter-spac
       }
       return out;
     }
-    function workTile(p, pos) {
-      var cap = '<span class="cap">' + t(p.title, 'b') + t(p.tag, 'small') + '</span>';
-      return tile(p.id, pos, img(p.imgs[0]) + cap, 'a', 'work', 'href="#p-' + p.id + '" data-aspect="' + aspect(p.imgs[0]) + '"');
+    function workTile(p, pos, url, title) {
+      var cap = '<span class="cap">' + t(title || p.title, 'b') + t(p.tag, 'small') + '</span>';
+      return tile(p.id, pos, img(p.imgs[0]) + cap, 'a', 'work', 'href="' + esc(url || '#p-' + p.id) + '" data-aspect="' + aspect(p.imgs[0]) + '"');
+    }
+    var libraryTitle = U('Библиотека игр', 'Game Library');
+    function libraryView() {
+      var tiles = [];
+      C.layout.games.concat([{ id: 'lucid' }]).forEach(function (item) {
+        var p = PROJ[item.id];
+        if (!p || (p.id !== 'lucid' && p.sec !== 'games')) return;
+        var link = (p.links || []).find(function (l) { return /^https:\/\/[\w-]+\.itch\.io\//i.test(l[1]); });
+        if (!link || tiles.some(function (x) { return x.name === p.id; })) return;
+        var i = tiles.length;
+        var pos = [1 + i % 2 * 6, 6, 1 + Math.floor(i / 2) * 4, 4, 6, 4];
+        tiles.push(workTile(p, pos, link[1], p.id === 'lucid' ? U('Осознанный сон', 'Lucid Dream') : p.title));
+      });
+      return '<div class="view" id="v-library" data-view="library" hidden><section class="sec">'
+        + glyph(libraryTitle, 'hero', null, 'h1') + group('library', tiles) + '</section></div>';
     }
     /* a poster with a link opens it in a new tab; without one, a click shows the picture large */
     function posterTile(p, pos) {
@@ -355,6 +370,10 @@ h4 { margin: 22px 0 8px; font-size: 12px; text-transform: uppercase; letter-spac
       var tl = [];
       (C.layout[sid] || []).forEach(function (it) { var x = anyTile(it.id, it.pos); if (x) tl.push(x); });
       var head = sid === 'top' ? glyph(UI.name, 'hero', null, 'h1') : SEC[sid] ? glyph(SEC[sid].title, 'sec') : '';
+      if (sid === 'top') {
+        head += group('libraryButton', [tile('libraryButton', [1, 12, 1, 1, 6, 1],
+          '<a class="btn" href="#library">' + t(libraryTitle) + '<i aria-hidden="true">PRESS START →</i></a>', 'div', 'dlt library-cta')]);
+      }
       return '<section id="' + sid + '" class="sec">' + head + (tl.length ? group(sid, tl) : '') + '</section>';
     }
     function homeView() {
@@ -449,7 +468,7 @@ h4 { margin: 22px 0 8px; font-size: 12px; text-transform: uppercase; letter-spac
       var head = '<header class="bar" id="bar"><div class="bar-in">\n  <a class="brand" href="#top">' + t(UI.brand) + '</a>\n'
         + '  <nav data-ru-label="Основная навигация" data-en-label="Main navigation" aria-label="Основная навигация">' + nav + '</nav>\n'
         + '  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="ru">RU</button></div>\n</div></header>';
-      var views = homeView() + statementView() + C.projects.map(projectView).join('');
+      var views = homeView() + libraryView() + statementView() + C.projects.map(projectView).join('');
       var foot = '<footer class="foot" id="foot" data-solid data-jit="0">\n  <canvas id="soil" aria-hidden="true"></canvas>\n  <div class="dig" id="dig">\n    <span class="mono b1">© 2026 Black Computing</span>\n    <span id="census" class="mono b2" aria-live="off"></span>\n  </div>\n</footer>\n<canvas id="life" aria-hidden="true"></canvas>\n<canvas id="cur" width="12" height="17" aria-hidden="true"></canvas>';
       return head + '<main id="views">' + views + '</main>' + foot;
     }
