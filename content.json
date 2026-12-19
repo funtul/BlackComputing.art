@@ -471,16 +471,18 @@
    "links": [],
    "imgs": [
     "god-1",
+    "god-4",
+    "god-5",
     "god-2",
+    "god-6",
     "god-3"
    ],
    "clips": [
     {
-     "src": "god-wip",
-     "kind": "video",
-     "w": 400,
-     "h": 400,
-     "round": true
+     "src": "god-reading",
+     "kind": "loop",
+     "w": 464,
+     "h": 848
     }
    ]
   },
@@ -3756,6 +3758,18 @@
   "dance-1": {
    "w": 640,
    "h": 800
+  },
+  "god-4": {
+   "w": 1280,
+   "h": 960
+  },
+  "god-5": {
+   "w": 960,
+   "h": 1280
+  },
+  "god-6": {
+   "w": 960,
+   "h": 1280
   }
  },
  "experience": [
