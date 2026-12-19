@@ -322,11 +322,16 @@ h4 { margin: 22px 0 8px; font-size: 12px; text-transform: uppercase; letter-spac
         var a = ra.split(' — '), b = ea.split(' — ');
         out = t([a.shift(), b.shift()], 'span', 'v') + t([a.join(' — '), b.join(' — ')], 'b');
       } else out = t(pair, 'b');
+      function matches(row, title) {
+        return title && (row === title || row.split(' — ').slice(1).join(' — ') === title);
+      }
       var covers = C.exhibitions.covers;
       for (var i = 0; i < covers.length; i++) {
         var e = covers[i];
-        if (ra.indexOf(e.title[0]) >= 0 || ea.indexOf(e.title[1]) >= 0)
-          return '<a class="hov" href="' + esc(e.url) + '" target="_blank" rel="noopener" data-hov="img/t/' + e.img + '.jpg">' + out + '</a>';
+        if (e.img && (matches(ra, e.title[0]) || matches(ea, e.title[1]))) {
+          var target = e.url && e.url.charAt(0) !== '#' ? ' target="_blank" rel="noopener"' : '';
+          return '<a class="hov" href="' + esc(e.url) + '"' + target + ' data-hov="img/t/' + esc(e.img) + '.jpg">' + out + '</a>';
+        }
       }
       return out;
     }
@@ -1501,7 +1506,7 @@ h4 { margin: 22px 0 8px; font-size: 12px; text-transform: uppercase; letter-spac
         listEd(E.years, (y, i, a) => [fld('Год', inp(y[0], v => { a[i][0] = v.trim(); changed(); })), fld('Выставки этого года', pairList(y[1], { multi: true, add: '+ выставка' }))],
           () => ['', [['', '']]], { add: '+ год', title: (y) => y[0] || 'Год', confirm: 'Удалить год со всеми выставками?' }),
         h('h4', { text: 'Картинки-подсказки при наведении' }),
-        hint('Подсказка показывается у строки выставки, в которой встречается её название.'),
+        hint('Укажите точное название выставки после тире или всю строку на русском или английском.'),
         listEd(E.covers, (e, i) => [
           fld('Картинка', imgSlot('img/t/' + (e.img || 'none') + '.jpg', async f => { const s = e.img || 'ex-' + (slugify(e.title[1] || e.title[0]) || 'cover-' + (i + 1)); await importThumb(f, s); e.img = s; })),
           fld('Название (как в списке)', pair(() => e.title, v => { e.title = v; })),

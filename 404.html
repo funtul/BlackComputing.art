@@ -195,6 +195,8 @@ main { position: relative; z-index: 1; flex: 1 0 auto; padding-bottom: calc(var(
 .slide { position: absolute; inset: 0; display: none; margin: 0; }
 .slide.on { display: block; }
 .slide img, .tile .slide img.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+.slide.round video { border-radius: 50%; }
 .play { position: absolute; inset: 0; display: block; }
 .play i { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; background: #000; border: 1px solid var(--rule); }
 .play i::after { content: ""; position: absolute; left: 33px; top: 27px; border-left: 28px solid var(--pink); border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
@@ -247,7 +249,6 @@ html.px-cursor, html.px-cursor * { cursor: none !important; }
   .cap { padding: 8px 12px 8px 10px; }
   .cap b { font-size: 15px; }
   .cv dl > div, .txt dl > div { grid-template-columns: 84px minmax(0, 1fr); }
-  .grid > .hi { order: -1; } /* on a phone the greeting comes before the downloads */
   .info dl > div { grid-template-columns: 78px minmax(0, 1fr); }
   .toc a { grid-template-columns: 30px minmax(0, 1fr) auto 0; gap: 0 10px; }
   .toc .ar { display: none; }
@@ -283,6 +284,27 @@ a.hov:hover b, a.hov:focus-visible b { color: var(--cyan); text-decoration-color
 .xl { margin: 8px 0 0; padding: 0 0 0 16px; color: var(--grey); font: 400 13px/1.45 var(--body); }
 .xl li { margin: 3px 0; }
 .xp dd .d { display: block; color: var(--grey); font: 400 13px/1.4 var(--body); margin-top: 2px; }
+
+/* Arcade entrance */
+.library-cta.dlt .btn {
+  color: var(--pink); padding: 0 clamp(16px, 3vw, 42px); gap: 8px;
+  background: radial-gradient(#fe3d9366 1px, transparent 1px) center/7px 7px #000;
+  font: bold clamp(16px, 3vw, 36px)/1 var(--mono); letter-spacing: -.04em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.library-cta .btn::before { content: "\271A"; font: .8em Arial; }
+.library-cta .btn i {
+  margin-left: auto; color: inherit; background: black;
+  font: bold clamp(11px, 1.5vw, 19px)/1 var(--mono); letter-spacing: 0;
+}
+.library-cta .btn:is(:hover, :focus-visible) { background: var(--pink); color: black; }
+.library-cta .btn:is(:hover, :focus-visible) i { background: transparent; }
+@media (max-width: 380px) {
+  .library-cta .btn::before { display: none; }
+  .library-cta.dlt .btn { font-size: 14px; padding: 0 12px; }
+}
+.library-cta.dlt .btn { right: 18px; }
+@media (max-width: 600px) { .library-cta.dlt .btn { right: 0; } }
 
 </style></head>
 <body>
@@ -470,7 +492,7 @@ var Sim = (function () {
   World.prototype.setLayout = function (W, H, rects, S) {
     this.W = W; this.H = H; this.S = S;
     /* tx0/tx1: the frame's top edge is open there (a heading tab stands on it); tb: a tab, whose open bottom is the frame's top at this y */
-    this.rects = rects.map(function (r) { return { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1, g: r.g ? 1 : 0, ng: r.ng ? 1 : 0, t: r.t ? 1 : 0, fz: r.fz ? 1 : 0, tx0: r.tx0 || 0, tx1: r.tx1 || 0, tb: r.tb || 0, st: 0 }; });
+    this.rects = rects.map(function (r) { return { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1, g: r.g ? 1 : 0, ng: r.ng ? 1 : 0, t: r.t ? 1 : 0, pink: r.pink, fz: r.fz ? 1 : 0, tx0: r.tx0 || 0, tx1: r.tx1 || 0, tb: r.tb || 0, st: 0 }; });
     this.tiles = this.rects.filter(function (r) { return !r.g; });
     this.indexRects();
     this.buildSurfaces(); this.buildNav();
@@ -2654,16 +2676,18 @@ var Render = (function () {
       ctx.fillRect(x0 - e, y0 - e, t, y1 - y0 + 1 + 2 * e);
       ctx.fillRect(x1 - 1 - e, y0 - e, t, y1 - y0 + 1 + 2 * e);
     }
-    ctx.fillStyle = 'rgba(95,245,255,0.07)';
+
     for (i = 1; i < w.rects.length; i++) {
       q = w.rects[i];
       if (q.g || q.x1 < cam.x - 8 * P || q.x0 > cam.x + cam.vw + 8 * P || q.y1 < cam.y - 8 * P || q.y0 > cam.y + cam.vh + 8 * P) continue;
+      ctx.fillStyle = q.pink ? 'rgba(254,61,147,0.07)' : 'rgba(95,245,255,0.07)';
       edges(q, 6);
     }
-    ctx.fillStyle = 'rgba(95,245,255,0.6)';
+
     for (i = 1; i < w.rects.length; i++) {
       q = w.rects[i];
       if (q.g || q.x1 < cam.x || q.x0 > cam.x + cam.vw || q.y1 < cam.y || q.y0 > cam.y + cam.vh) continue;
+      ctx.fillStyle = q.pink ? 'rgba(254,61,147,0.6)' : 'rgba(95,245,255,0.6)';
       edges(q, 2);
     }
 
@@ -2964,7 +2988,7 @@ var Render = (function () {
   /* the frame of a carousel follows the slide on show: full width when the picture is wide, narrower (and centred) when it is tall */
   function carFrame(car, narrow, key, u, gap) {
     car.style.width = ''; car.style.height = ''; car.style.alignSelf = ''; car.style.justifySelf = '';
-    var tr = car.querySelector('.track'), sl = tr && tr.children[car._i || 0], im = sl && sl.querySelector('img'), Wc = car.clientWidth;
+    var tr = car.querySelector('.track'), sl = tr && tr.children[car._i || 0], im = sl && sl.querySelector('img, video'), Wc = car.clientWidth;
     if (!im || !Wc) return;
     var a = (+im.getAttribute('width')) / (+im.getAttribute('height')) || 16 / 9, hmax = Math.max(300, window.innerHeight * 0.84);
     var h = Wc / a, w = Wc;
@@ -3035,7 +3059,7 @@ var Render = (function () {
     rects.push({ x0: 0, y0: 0, x1: W, y1: padTop + bar.offsetHeight });
     tiles.forEach(function (t) {
       var hd = t.classList.contains('hd'), fr = hd && t.querySelector('.in'), b = (fr || t).getBoundingClientRect();
-      var q = { x0: b.left + sx + ins, y0: b.top + sy + ins, x1: b.right + sx - ins, y1: b.bottom + sy - ins, fz: t.hasAttribute('data-fuzz') };
+      var q = { x0: b.left + sx + ins, y0: b.top + sy + ins, x1: b.right + sx - ins, y1: b.bottom + sy - ins, pink: t.classList.contains('library-cta'), fz: t.hasAttribute('data-fuzz') };
       rects.push(q);
       /* the heading's tab: a box of its own standing on the frame (it reaches 4px into it so there is no seam for the creatures);
          the frame leaves its top edge open over the tab (tx0..tx1) and the tab draws no bottom edge (tb = the frame's top) */
@@ -3275,8 +3299,9 @@ var Render = (function () {
     car._i = 0;
     function set(i) {
       i = (i + n) % n; car._i = i;
-      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); if (k !== i) qsa('video', s).forEach(function (v) { v.pause(); }); });
       if (cnt) cnt.textContent = i + 1;
+      car.dispatchEvent(new Event('carslide'));
       relayout(false);
     }
     function step(d) { set(car._i + d); }
@@ -3293,6 +3318,28 @@ var Render = (function () {
     });
     tr.addEventListener('pointercancel', function () { sx = null; });
   });
+
+  /* ---------- silent loops: the file is fetched and played only while its slide is on screen ---------- */
+  (function () {
+    var loops = qsa('video.loop');
+    if (!loops.length) return;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !('IntersectionObserver' in window)) { loops.forEach(function (v) { v.controls = true; v.removeAttribute('aria-hidden'); v.innerHTML = '<source src="' + v.getAttribute('data-src') + '" type="video/webm">'; }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && v.parentNode.classList.contains('on')) {
+          if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+          var pl = v.play(); if (pl && pl.catch) pl.catch(function () {});
+        } else v.pause();
+      });
+    }, { threshold: 0.25 });
+    loops.forEach(function (v) { io.observe(v); });
+    /* a slide turns on after the observer last looked at it, so look again when the slide changes */
+    qsa('[data-car]').forEach(function (car) {
+      car.addEventListener('carslide', function () { setTimeout(function () { qsa('video.loop', car).forEach(function (v) { io.unobserve(v); io.observe(v); }); }, 0); });
+    });
+  })();
 
   /* ---------- lightbox: click a photo to see it large over a dimmed page ---------- */
   (function () {
@@ -3333,12 +3380,24 @@ var Render = (function () {
       else if (x + w > window.innerWidth - 8) x = e.clientX - w - 22;
       tip.style.transform = 'translate(' + Math.max(8, Math.round(x)) + 'px,' + Math.round(Math.max(8, Math.min(window.innerHeight - h - 8, y))) + 'px)';
     }
-    function hide() { tip.hidden = true; }
+    var point;
+    function hide() { cur = null; tip.hidden = true; }
+    function show(a, e) {
+      cur = a;
+      point = e;
+      tip.hidden = true;
+      tip.onload = function () {
+        if (cur !== a) return;
+        tip.hidden = false;
+        place(point);
+      };
+      tip.src = a.getAttribute('data-hov');
+    }
     qsa('[data-hov]').forEach(function (a) {
-      a.addEventListener('mouseenter', function (e) { cur = a; tip.src = a.getAttribute('data-hov'); tip.hidden = false; place(e); });
-      a.addEventListener('mousemove', place);
+      a.addEventListener('mouseenter', function (e) { show(a, e); });
+      a.addEventListener('mousemove', function (e) { point = e; if (!tip.hidden) place(e); });
       a.addEventListener('mouseleave', hide);
-      a.addEventListener('focus', function () { cur = a; var r = a.getBoundingClientRect(); tip.src = a.getAttribute('data-hov'); tip.hidden = false; place({ clientX: r.right, clientY: r.top + r.height / 2 }); });
+      a.addEventListener('focus', function () { var r = a.getBoundingClientRect(); show(a, { clientX: r.right, clientY: r.top + r.height / 2 }); });
       a.addEventListener('blur', hide);
     });
     window.addEventListener('scroll', hide, { passive: true });

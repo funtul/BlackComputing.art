@@ -237,6 +237,102 @@
      "Yandex.Museum, December 2024"
     ],
     "url": "https://vkvideo.ru/video-226429084_456239048?list=ln-pd4YwRFzRmURPNA3d5"
+   },
+   {
+    "img": "ex-arcade",
+    "title": [
+     "ЦФЫВ",
+     "TsFYV"
+    ],
+    "place": [
+     "ГЭС-2, Проспект, 2026",
+     "GES-2, Prospekt, 2026"
+    ],
+    "url": "#p-arcade"
+   },
+   {
+    "img": "ex-mid",
+    "title": [
+     "RESPAWN PROTOCOL",
+     "RESPAWN PROTOCOL"
+    ],
+    "place": [
+     "Omelchenko Gallery, 2025",
+     "Omelchenko Gallery, 2025"
+    ],
+    "url": "#p-mid"
+   },
+   {
+    "img": "ex-shtubnits",
+    "title": [
+     "Digital rain",
+     "Digital Rain"
+    ],
+    "place": [
+     "Штубниц и медиаискусство Петербурга, 2025",
+     "Shtubnits and St. Petersburg Media Art, 2025"
+    ],
+    "url": "#p-shtubnits"
+   },
+   {
+    "img": "ex-ordinate",
+    "title": [
+     "ИКАК? Игры как наука",
+     "IKAK? Games as Science"
+    ],
+    "place": [
+     "Дом учёных, Пущино, 2025",
+     "House of Scientists, Pushchino, 2025"
+    ],
+    "url": "#p-ordinate"
+   },
+   {
+    "img": "ex-guide",
+    "title": [
+     "Руководство по полному умиранию",
+     "Guide for Complete Dying"
+    ],
+    "place": [
+     "2025",
+     "2025"
+    ],
+    "url": "#p-guide"
+   },
+   {
+    "img": "ex-lucid",
+    "title": [
+     "НИИ Филаретова. Осознанный сон.",
+     "NII Filaretova. Lucid Dream."
+    ],
+    "place": [
+     "MMOMA, 2024",
+     "MMOMA, 2024"
+    ],
+    "url": "#p-lucid"
+   },
+   {
+    "img": "ex-game",
+    "title": [
+     "Game Future",
+     "Game Future"
+    ],
+    "place": [
+     "HSE ART AND DESIGN, 2025",
+     "HSE ART AND DESIGN, 2025"
+    ],
+    "url": "https://design.hse.ru/news/5282"
+   },
+   {
+    "img": "ex-fabrika",
+    "title": [
+     "Мешать деревьям стоять на месте",
+     "Preventing Trees from Standing Still"
+    ],
+    "place": [
+     "ЦТИ “Фабрика”, 2024",
+     "CCI \"Fabrika\", 2024"
+    ],
+    "url": "img/t/ex-fabrika.jpg"
    }
   ]
  },
@@ -837,7 +933,6 @@
     "yq-1",
     "yq-2",
     "lecture-1",
-    "yq-3",
     "yq-4"
    ]
   },
@@ -996,9 +1091,6 @@
    "imgs": [
     "ht-2",
     "ht-1",
-    "ht-3",
-    "ht-4",
-    "ht-5",
     "ht-6"
    ]
   },
@@ -1143,8 +1235,7 @@
    "imgs": [
     "mf-1",
     "mf-2",
-    "mf-3",
-    "mf-4"
+    "mf-3"
    ],
    "clips": [
     {
@@ -1278,8 +1369,7 @@
     "sh-1",
     "shtubnits-1",
     "shtubnits-2",
-    "shtubnits-3",
-    "shtubnits-4"
+    "shtubnits-3"
    ]
   },
   {
@@ -1693,8 +1783,7 @@
     "ord-2",
     "ord-3",
     "ord-4",
-    "ord-6",
-    "ord-7"
+    "ord-6"
    ]
   },
   {
